@@ -1,0 +1,22 @@
+# Core
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+pydantic-settings==2.7.*
+python-multipart==0.0.*
+python-dotenv==1.1.*
+
+# LangChain ecosystem
+langchain==0.3.*
+langchain-community==0.3.*
+langchain-text-splitters==0.3.*
+langchain-openai==0.3.*
+langchain-huggingface==0.1.*
+
+# PDF processing
+pymupdf==1.25.*
+
+# Vector store
+faiss-cpu==1.9.*
+
+# Utilities
+loguru==0.7.*
