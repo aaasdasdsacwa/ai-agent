@@ -1,6 +1,11 @@
 """应用配置管理 —— 基于 pydantic-settings，从 .env 文件和环境变量加载"""
 
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
+
+# 项目根目录（backend/ 的父目录）
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
@@ -20,8 +25,8 @@ class Settings(BaseSettings):
     retrieval_top_k: int = 4
 
     # ========== 存储路径 ==========
-    upload_dir: str = "./data/uploads"
-    faiss_index_dir: str = "./data/faiss_indexes"
+    upload_dir: str = str(PROJECT_ROOT / "backend" / "data" / "uploads")
+    faiss_index_dir: str = str(PROJECT_ROOT / "backend" / "data" / "faiss_indexes")
 
     # ========== 服务配置 ==========
     host: str = "0.0.0.0"
@@ -29,7 +34,7 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:80"]
 
     model_config = {
-        "env_file": ".env",
+        "env_file": str(PROJECT_ROOT / ".env"),
         "env_file_encoding": "utf-8",
     }
 
