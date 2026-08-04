@@ -6,7 +6,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
-from routers import health
+from core.exceptions import AppException, app_exception_handler
+from routers import health, documents
 
 
 @asynccontextmanager
@@ -28,6 +29,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# 全局异常处理
+app.add_exception_handler(AppException, app_exception_handler)
+
 # CORS 中间件
 app.add_middleware(
     CORSMiddleware,
@@ -39,6 +43,7 @@ app.add_middleware(
 
 # 注册路由
 app.include_router(health.router, prefix="/api/v1", tags=["健康检查"])
+app.include_router(documents.router, prefix="/api/v1/documents", tags=["文档管理"])
 
 
 @app.get("/")
